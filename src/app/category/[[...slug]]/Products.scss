@@ -18,6 +18,14 @@
         }
     }
 
+    &__subcategories {
+        margin-bottom: 60px;
+
+        @include respond-to('ipad') {
+            margin-bottom: 35px;
+        }
+    }
+
     &__container {}
 
     &__header {

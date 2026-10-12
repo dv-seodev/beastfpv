@@ -114,6 +114,7 @@ const CategoryPageClient = ({ data, categories, pageSize }) => {
                     <Products
                         categoryName={data.category?.name}
                         products={productsToRender}
+                        subcategories={data.category?.children?.nodes || []}
                     />
                 </div>
 

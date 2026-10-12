@@ -21,6 +21,18 @@ const CATEGORY_QUERY = `
             description
             link
             count
+            children(first: 100) {
+                nodes {
+                    id
+                    databaseId
+                    name
+                    slug
+                    link
+                    image {
+                        sourceUrl
+                    }
+                }
+            }
         }
         products(first: $first, where: { category: $slugStr }) {
             nodes {
