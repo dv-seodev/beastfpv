@@ -52,7 +52,7 @@ const Categories = ({
                     </div>
 
                     <div className="categories__item categories__main-item">
-                        <Link href="/category/pitanie-i-obsluzhivanie-fpv/akkumulyatory/">
+                        <Link href="/category/pitanie-i-obsluzhivanie-fpv/">
                             <img src="https://api.beastfpv.ru/wp-content/uploads/2026/09/4-2.jpg" alt="Питание и обслуживание" />
                         </Link>
                         <Link href="/category/pitanie-i-obsluzhivanie-fpv/akkumulyatory/">
