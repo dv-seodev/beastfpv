@@ -130,7 +130,7 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ query, variables }),
-                cache: 'force-cache',
+                next: { revalidate: 60 },
                 ...fetchOptions,
             });
 
