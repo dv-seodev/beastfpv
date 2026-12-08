@@ -329,6 +329,8 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
         throw new Error('Missing GraphQL endpoint. Set NEXT_PUBLIC_GRAPHQL_URL.');
     }
     const maxAttempts = fetchOptions.retries ?? 2;
+    // Keep explicit cache overrides, such as no-store for slug discovery.
+    const cacheOptions = fetchOptions.cache ? {} : { next: { revalidate: 60 } };
     let lastError = null;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -339,7 +341,7 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ query, variables }),
-                cache: 'force-cache',
+                ...cacheOptions,
                 ...fetchOptions,
             });
 
