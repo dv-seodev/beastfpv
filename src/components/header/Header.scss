@@ -6,6 +6,7 @@
         box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
         display: flex;
         align-items: center;
+        background-color: #303437FF;
 
         @include mx.respond-to('ipad') {
             display: none;
@@ -44,6 +45,7 @@
 
     &__links-item {
         white-space: nowrap;
+        color: #f4f4f1;
     }
 
     &__catalog-button {
@@ -53,8 +55,9 @@
         display: flex;
         flex-direction: row;
         gap: 45px;
-        background-color: #3988AC;
-        border-radius: 4px;
+        // background-color: #3988AC;
+        background: linear-gradient(to bottom, rgba(237, 240, 240, 1) 0%, rgba(217, 222, 224, 1) 4%, rgba(188, 195, 199, 1) 50%, rgba(162, 172, 178, 1) 96%, rgba(117, 128, 135, 1) 100%);
+        border-radius: 10px;
         align-items: center;
         padding: 20px;
         border-width: 0px;
@@ -123,8 +126,6 @@
         cursor: pointer;
     }
 
-    &__button-name {}
-
     &__adress-links {
         color: var(--gray);
     }
@@ -135,6 +136,7 @@
         gap: 60px;
         align-items: center;
         flex-grow: 1;
+        background: linear-gradient(to bottom, rgba(54, 60, 64, 1) 0%, rgba(41, 47, 51, 1) 98%, rgba(34, 40, 44, 1) 100%);
         height: 30+30+51px;
 
         @include mx.respond-to('ipad') {
@@ -234,7 +236,7 @@
     }
 
     &__button-name {
-        color: var(--white);
+        color: black;
     }
 
     &__main-menu-nav {
