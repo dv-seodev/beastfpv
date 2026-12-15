@@ -33,7 +33,7 @@ const SwipeSlider = () => {
                     },
                 }}
             >
-                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner 5.jpg")' }}>
+                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner_1.png")' }}>
                     <div className="container swiper__container">
                         <div className="swiper__promo-text">Флагманские дроны<br />ЗВЕРОБОЙ</div>
                         <p className="swiper__header">C БОЛЬШОЙ ГРУЗОПОДЪЕМНОСТЬЮ</p>
@@ -41,7 +41,7 @@ const SwipeSlider = () => {
                         <Link className="banner-link" href="/category/fpv/">Дроны</Link>
                     </div>
                 </SwiperSlide>
-                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner 1.jpg")' }}>
+                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner_2.png")' }}>
                     <div className="container swiper__container">
                         <div className="swiper__promo-text">СТАБИЛЬНЫЕ<br />СИСТЕМЫ СВЯЗИ</div>
                         <p className="swiper__header">370MHz / 720MHz / 915MHz / 2100MHz</p>
@@ -49,7 +49,7 @@ const SwipeSlider = () => {
                         <Link className="banner-link" href="/category/accessory/moduli-dlya-fpv-dronov/">ПЕРЕДАТЧИКИ УПРАВЛЕНИЯ</Link>
                     </div>
                 </SwiperSlide>
-                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner 2.jpg")' }}>
+                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner_3.png")' }}>
                     <div className="container swiper__container">
                         <div className="swiper__promo-text">ПРОВЕРЕННЫЕ<br />ДВИГАТЕЛИ FPV</div>
                         <p className="swiper__header">2807 / 2812 / 3115 / 4216 / 4219</p>
@@ -57,7 +57,7 @@ const SwipeSlider = () => {
                         <Link className="banner-link" href="/category/accessory/motory-dlya-fpv-dronov/">МОТОРЫ</Link>
                     </div>
                 </SwiperSlide>
-                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner 3.jpg")' }}>
+                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner_4.png")' }}>
                     <div className="container swiper__container">
                         <div className="swiper__promo-text">BEASTFPV<br />ВИДЕОПЕРЕДАТЧИКИ</div>
                         <p className="swiper__header">1.2-1.4GH / 3.3GH / 4.9-6.1GHZ</p>
@@ -65,7 +65,7 @@ const SwipeSlider = () => {
                         <Link className="banner-link" href="/category/accessory/videoperedatchiki-dlya-fpv-dronov/">ВИДЕОПЕРЕДАТЧИКИ</Link>
                     </div>
                 </SwiperSlide>
-                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner 4.jpg")' }}>
+                <SwiperSlide className="swiper__slide" style={{ backgroundImage: 'url("/slider/Banner_5.png")' }}>
                     <div className="container swiper__container">
                         <div className="swiper__promo-text">ПОЛËТНЫЕ<br />КОНТРОЛЛЕРЫ</div>
                         <p className="swiper__header">BEASTFPV F722</p>

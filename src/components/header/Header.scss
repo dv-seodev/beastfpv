@@ -70,6 +70,7 @@
 
             .icon-cross {
                 display: block;
+                fill: #000;
             }
 
             .icon-menu {
@@ -93,7 +94,7 @@
         justify-content: space-between;
         box-sizing: border-box;
         border: 1px solid var(--light-gray-input);
-        border-radius: 4px;
+        border-radius: 10px;
 
         @include mx.respond-to('laptop-hdpi') {
             display: none;
@@ -170,6 +171,11 @@
         gap: 15px;
         align-items: center;
 
+        a {
+            color: var(--gray);
+
+        }
+
         @include mx.respond-to('small') {
             display: none;
         }
@@ -237,6 +243,8 @@
 
     &__button-name {
         color: black;
+        font-size: 16px;
+        font-weight: 500;
     }
 
     &__main-menu-nav {

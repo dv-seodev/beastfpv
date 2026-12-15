@@ -65,7 +65,7 @@ const SearchLine = ({ isMobile = false, onClose, isOpen = true }) => {
             <input
                 className="header__search-input"
                 type="text"
-                placeholder="Введите запрос"
+                placeholder="Поиск по каталогу"
                 value={searchTerm}
                 onChange={handleSearchChange}
                 autoFocus={isMobile}

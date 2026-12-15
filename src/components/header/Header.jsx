@@ -83,8 +83,8 @@ const Header = () => {
                         <div className="menu-container">
                             <button className="header__catalog-button">
                                 <span className="header__button-name">Каталог</span>
-                                <img className="icon-menu" src="/icons-header/burger.svg" />
-                                <img className="icon-cross" src="/icons-header/cross.svg" />
+                                <img className="icon-menu" src="/icons-header/burger-black.svg" />
+                                <img className="icon-cross" src="/icons-header/cross-black.svg" />
                             </button>
                             <nav className="header__main-menu-nav">
                                 <div className="header__links-item-nav rel-menu">

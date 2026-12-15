@@ -48,6 +48,7 @@
 
         &__name {
             font-size: 24px;
+            color: #f4f4f1;
 
             @include mx.respond-to('ipad') {
                 font-size: 14px;
