@@ -26,7 +26,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
                     >
                         <img
                             className="icon-cross-mobile"
-                            src="/icons-header/cross-black.svg"
+                            src="/icons-header/cross.svg"
                             alt="close"
                         />
                     </button>

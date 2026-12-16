@@ -1,5 +1,5 @@
 .mobile-menu {
-    background-color: var(--white);
+    background: linear-gradient(to bottom, rgba(47, 53, 57, 1) 0%, rgba(41, 47, 51, 1) 100%);
     position: fixed;
     top: 0px;
     right: 0px;
@@ -67,7 +67,7 @@
 
     &__links-item {
         font-size: 14px;
-        color: #333;
+        color: #b8bcbeFF;
         text-decoration: none;
         transition: color 0.2s;
 
@@ -78,7 +78,7 @@
         &.mobile-heading {
             font-size: 18px;
             font-weight: 600;
-            color: #000;
+            color: var(--white);
         }
     }
 }

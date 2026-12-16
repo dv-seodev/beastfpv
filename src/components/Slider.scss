@@ -6,11 +6,11 @@
     max-height: 600px;
 
     @include mx.respond-to('ipad') {
-        max-height: 280px;
+        max-height: 320px;
     }
 
     @include mx.respond-to('small') {
-        max-height: 195px;
+        max-height: 220px;
     }
 
     &__slide {
@@ -21,15 +21,15 @@
         height: 100px;
 
         @include mx.respond-to('large') {
-            border-radius: 8px;
+            // border-radius: 8px;
         }
 
         @include mx.respond-to('ipad') {
-            max-height: 280px;
+            height: 320px;
         }
 
         @include mx.respond-to('small') {
-            max-height: 195px;
+            height: 220px;
         }
     }
 
@@ -142,10 +142,10 @@
     }
 
     .swiper-pagination-horizontal {
-        margin-bottom: 20px;
+        margin-bottom: 0px;
 
         @include mx.respond-to('ipad') {
-            display: none;
+            // display: none;
         }
     }
 

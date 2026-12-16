@@ -168,7 +168,7 @@ const Header = () => {
                             onClick={handleSearchToggle}
                             aria-label="Открыть поиск"
                         >
-                            <img src="/icons-header/search-mobile.svg" alt={"search-icon"} />
+                            <img src="/icons-header/search.svg" alt={"search-icon"} />
                         </button>
                         <CartIcon />
                         <Link
@@ -183,7 +183,7 @@ const Header = () => {
                                 });
                             }}
                         >
-                            <img src="/icons-header/menu-mobile.svg" alt={"menu"} />
+                            <img src="/icons-header/burger.svg" alt={"menu"} />
                         </Link>
                         <AccountIcon />
                     </div>

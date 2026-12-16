@@ -26,38 +26,57 @@ const Categories = ({
                 <div className="categories__items-grid categories__items-grid-main">
                     <div className="categories__item categories__main-item">
                         <Link href="/category/fpv/">
-                            <img src="https://api.beastfpv.ru/wp-content/uploads/2026/09/1-2.jpg" alt="FPV-дроны" />
+                            <img src="/images/Category_1.jpg" alt="FPV-дроны" />
                         </Link>
-                        <Link href="/category/fpv/">
-                            <span className="categories__items__name categories__main-item__name">FPV-дроны</span>
-                        </Link>
+                        <div className="wrap">
+                            <Link href="/category/fpv/">
+                                <span className="categories__items__name categories__main-item__name">FPV-дроны</span>
+                            </Link>
+                            <Link href="/category/fpv/">
+                                <img className="chevron" src="/images/chevron-right.png" />
+                            </Link>
+                        </div>
                     </div>
 
                     <div className="categories__item categories__main-item">
                         <Link href="/category/komplektuyushchie/">
-                            <img src="https://api.beastfpv.ru/wp-content/uploads/2026/09/2-2.jpg" alt="Комплектующие" />
+                            <img src="/images/Category_2.jpg" alt="Комплектующие" />
                         </Link>
-                        <Link href="/category/komplektuyushchie/">
-                            <span className="categories__items__name categories__main-item__name">Комплектующие</span>
-                        </Link>
+                        <div className="wrap">
+                            <Link href="/category/komplektuyushchie/">
+                                <span className="categories__items__name categories__main-item__name">Комплектующие</span>
+                            </Link>
+                            <Link href="/category/komplektuyushchie/">
+                                <img className="chevron" src="/images/chevron-right.png" />
+                            </Link>
+                        </div>
                     </div>
 
                     <div className="categories__item categories__main-item">
                         <Link href="/category/apparatura-fpv/">
-                            <img src="https://api.beastfpv.ru/wp-content/uploads/2026/09/3-2.jpg" alt="Аппаратура" />
+                            <img src="/images/Category_3.jpg" alt="Аппаратура" />
                         </Link>
-                        <Link href="/category/apparatura-fpv/pulty-upravleniya-fpv-dronami/">
-                            <span className="categories__items__name categories__main-item__name">Аппаратура</span>
-                        </Link>
+                        <div className="wrap">
+                            <Link href="/category/apparatura-fpv/pulty-upravleniya-fpv-dronami/">
+                                <span className="categories__items__name categories__main-item__name">Аппаратура</span>
+                            </Link>
+                            <Link href="/category/apparatura-fpv/pulty-upravleniya-fpv-dronami/">
+                                <img className="chevron" src="/images/chevron-right.png" />
+                            </Link>
+                        </div>
                     </div>
 
                     <div className="categories__item categories__main-item">
                         <Link href="/category/pitanie-i-obsluzhivanie-fpv/">
-                            <img src="https://api.beastfpv.ru/wp-content/uploads/2026/09/4-2.jpg" alt="Питание и обслуживание" />
+                            <img src="/images/Category_4.jpg" alt="Питание и обслуживание" />
                         </Link>
-                        <Link href="/category/pitanie-i-obsluzhivanie-fpv/akkumulyatory/">
-                            <span className="categories__items__name categories__main-item__name">Питание и обслуживание</span>
-                        </Link>
+                        <div className="wrap">
+                            <Link href="/category/pitanie-i-obsluzhivanie-fpv/akkumulyatory/">
+                                <span className="categories__items__name categories__main-item__name">Питание и обслуживание</span>
+                            </Link>
+                            <Link href="/category/pitanie-i-obsluzhivanie-fpv/akkumulyatory/">
+                                <img className="chevron" src="/images/chevron-right.png" /></Link>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -72,6 +91,9 @@ const Categories = ({
                             </Link>
                             <Link href={getRelativePath(category.link)}>
                                 <span className="categories__items__name">{category.name}</span>
+                            </Link>
+                            <Link href={getRelativePath(category.link)}>
+                                <img className="chevron" src="/images/chevron-right.png" />
                             </Link>
                         </div>
                     ))}
@@ -89,6 +111,9 @@ const Categories = ({
                             <Link href={getRelativePath(category.link)}>
                                 <span className="categories__items__name">{category.name}</span>
                             </Link>
+                            <Link href={getRelativePath(category.link)}>
+                                <img className="chevron" src="/images/chevron-right.png" />
+                            </Link>
                         </div>
                     ))}
                 </div>
@@ -105,6 +130,9 @@ const Categories = ({
                             <Link href={getRelativePath(category.link)}>
                                 <span className="categories__items__name">{category.name}</span>
                             </Link>
+                            <Link href={getRelativePath(category.link)}>
+                                <img className="chevron" src="/images/chevron-right.png" />
+                            </Link>
                         </div>
                     ))}
                 </div>
@@ -120,6 +148,9 @@ const Categories = ({
                             </Link>
                             <Link href={getRelativePath(category.link)}>
                                 <span className="categories__items__name">{category.name}</span>
+                            </Link>
+                            <Link href={getRelativePath(category.link)}>
+                                <img className="chevron" src="/images/chevron-right.png" />
                             </Link>
                         </div>
                     ))}

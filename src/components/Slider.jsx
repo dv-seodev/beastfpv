@@ -14,7 +14,7 @@ const SwipeSlider = () => {
         <section className="swiper">
             <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
-                slidesPerView={1.2}
+                slidesPerView={1}
                 centeredSlides={true}
                 loop={false}
                 initialSlide={1}
@@ -24,7 +24,7 @@ const SwipeSlider = () => {
                 breakpoints={{
                     1200: {
                         slidesPerView: 1,
-                        spaceBetween: 10,
+                        spaceBetween: 0,
                         initialSlide: 1,
                         loop: true,
                         navigation: {
