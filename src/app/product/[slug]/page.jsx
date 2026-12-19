@@ -1,3 +1,4 @@
+import { fetchBuildGraphQL } from '../../../lib/buildGraphQL';
 import './page.scss';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
@@ -114,19 +115,7 @@ const PRODUCT_QUERY = `
     }
 `;
 
-const PRODUCT_SEO_QUERY = `
-    query ProductSeoBySlug($slug: ID!) {
-        product(id: $slug, idType: SLUG) {
-            name
-            seo {
-                title
-                metaDesc
-                canonical
-                fullHead
-            }
-        }
-    }
-`;
+
 
 const MEDIA_ITEM_BY_ID_QUERY = `
     query MediaItemById($id: ID!) {
@@ -322,55 +311,7 @@ const PRODUCT_SLUGS_QUERY = `
     }
 `;
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function fetchGraphQL(query, variables, fetchOptions = {}) {
-    if (!GRAPHQL_URL) {
-        throw new Error('Missing GraphQL endpoint. Set NEXT_PUBLIC_GRAPHQL_URL.');
-    }
-    const maxAttempts = fetchOptions.retries ?? 2;
-    let lastError = null;
-
-    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-        try {
-            const response = await fetch(GRAPHQL_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ query, variables }),
-                // Fetch fresh data at build time. The rendered page stays static.
-                cache: 'no-store',
-                ...fetchOptions,
-            });
-
-            if (!response.ok) {
-                throw new Error(`GraphQL request failed: ${response.status}`);
-            }
-
-            const json = await response.json();
-
-            if (json.errors && json.errors.length > 0) {
-                const message = json.errors[0]?.message || 'GraphQL error';
-                throw new Error(message);
-            }
-
-            if (!json.data) {
-                throw new Error('GraphQL response is missing data');
-            }
-
-            return json.data;
-        } catch (err) {
-            lastError = err;
-            if (attempt < maxAttempts) {
-                await sleep(300 * attempt);
-                continue;
-            }
-        }
-    }
-
-    throw lastError;
-}
+const fetchGraphQL = (query, variables) => fetchBuildGraphQL(GRAPHQL_URL, query, variables);
 
 const parsePriceToNumber = (priceString) => {
     if (!priceString) return 0;
@@ -734,6 +675,19 @@ async function fetchHomeData() {
     }
 }
 
+const decodeProductSlug = (slug) => {
+    if (typeof slug !== 'string') return slug;
+
+    try {
+        // WordPress may return an already percent-encoded slug. Next expects
+        // the decoded parameter and applies URL encoding when creating routes.
+        return decodeURIComponent(slug);
+    } catch (_) {
+        // Keep literal percent signs and malformed escape sequences intact.
+        return slug;
+    }
+};
+
 async function fetchAllProductSlugs() {
     const slugs = [];
     let hasNextPage = true;
@@ -749,7 +703,7 @@ async function fetchAllProductSlugs() {
         const pageInfo = connection?.pageInfo;
 
         nodes.forEach((node) => {
-            if (node?.slug) slugs.push(node.slug);
+            if (node?.slug) slugs.push(decodeProductSlug(node.slug));
         });
 
         hasNextPage = Boolean(pageInfo?.hasNextPage);
@@ -765,13 +719,20 @@ async function fetchAllProductSlugs() {
 
 export async function generateStaticParams() {
     const slugs = await fetchAllProductSlugs();
+    if (slugs.length > 0) {
+        await fetchGraphQL(HOME_QUERY, {
+            newSlug: 'new',
+            popSlug: 'popular',
+            parentId: 20,
+        });
+    }
     return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
     const resolvedParams = await params;
     const slugParam = resolvedParams?.slug;
-    const slug = Array.isArray(slugParam) ? slugParam.join('/') : slugParam;
+    const slug = decodeProductSlug(Array.isArray(slugParam) ? slugParam.join('/') : slugParam);
 
     if (!slug) {
         return buildMetadataFromYoast(null, {
@@ -783,7 +744,7 @@ export async function generateMetadata({ params }) {
     }
 
     try {
-        const data = await fetchGraphQL(PRODUCT_SEO_QUERY, { slug });
+        const data = await fetchGraphQL(PRODUCT_QUERY, { slug });
         const product = data?.product;
 
         return buildMetadataFromYoast(product?.seo, {
@@ -805,7 +766,7 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
     const resolvedParams = await params;
     const slugParam = resolvedParams?.slug;
-    const slug = Array.isArray(slugParam) ? slugParam.join('/') : slugParam;
+    const slug = decodeProductSlug(Array.isArray(slugParam) ? slugParam.join('/') : slugParam);
 
     const product = await fetchProductBySlug(slug);
     if (!product) {

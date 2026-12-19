@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
+import { randomUUID } from 'node:crypto';
 
 const nextConfig = {
+  env: {
+    // Share catalog data across build workers without reusing an older build.
+    CATALOG_BUILD_ID: randomUUID(),
+  },
   // output: 'export',
   sassOptions: {
     implementation: 'sass-embedded',

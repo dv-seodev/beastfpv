@@ -1,3 +1,4 @@
+import { fetchBuildGraphQL } from '../../../lib/buildGraphQL';
 import './page.scss';
 import { Suspense } from 'react';
 import CategoryPageClient from "./CategoryPageClient";
@@ -21,6 +22,12 @@ const CATEGORY_QUERY = `
             description
             link
             count
+            seo {
+                title
+                metaDesc
+                canonical
+                fullHead
+            }
             children(first: 100) {
                 nodes {
                     id
@@ -71,22 +78,6 @@ const CATEGORY_QUERY = `
     }
 `;
 
-const CATEGORY_SEO_QUERY = `
-    query CategorySeo($slugId: ID!) {
-        productCategory(id: $slugId, idType: SLUG) {
-            id
-            name
-            slug
-            seo {
-                title
-                metaDesc
-                canonical
-                fullHead
-            }
-        }
-    }
-`;
-
 const CATEGORIES_QUERY = `
     query GetProductCategories($after: String) {
         productCategories(first: 100, after: $after, where: { hideEmpty: false }) {
@@ -112,56 +103,7 @@ const CATEGORIES_QUERY = `
     }
 `;
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function fetchGraphQL(query, variables, fetchOptions = {}) {
-    if (!GRAPHQL_URL) {
-        throw new Error('Missing GraphQL endpoint. Set NEXT_PUBLIC_GRAPHQL_URL.');
-    }
-
-    const maxAttempts = fetchOptions.retries ?? 2;
-    let lastError = null;
-
-    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-        try {
-            const response = await fetch(GRAPHQL_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ query, variables }),
-                // Fetch fresh data at build time. The rendered page stays static.
-                cache: 'no-store',
-                ...fetchOptions,
-            });
-
-            if (!response.ok) {
-                throw new Error(`GraphQL request failed: ${response.status}`);
-            }
-
-            const json = await response.json();
-
-            if (json.errors && json.errors.length > 0) {
-                const message = json.errors[0]?.message || 'GraphQL error';
-                throw new Error(message);
-            }
-
-            if (!json.data) {
-                throw new Error('GraphQL response is missing data');
-            }
-
-            return json.data;
-        } catch (err) {
-            lastError = err;
-            if (attempt < maxAttempts) {
-                await sleep(300 * attempt);
-                continue;
-            }
-        }
-    }
-
-    throw lastError;
-}
+const fetchGraphQL = (query, variables) => fetchBuildGraphQL(GRAPHQL_URL, query, variables);
 
 const isExcludedCategory = (cat) => {
     return cat?.name === 'Misc' || cat?.name === 'Uncategorized';
@@ -280,7 +222,11 @@ async function fetchCategorySeo(slug) {
     if (!slug) return null;
 
     try {
-        const data = await fetchGraphQL(CATEGORY_SEO_QUERY, { slugId: slug });
+        const data = await fetchGraphQL(CATEGORY_QUERY, {
+            slugId: slug,
+            slugStr: slug,
+            first: CATEGORY_PRODUCTS_LIMIT,
+        });
         return data?.productCategory?.seo || null;
     } catch (_) {
         return null;
