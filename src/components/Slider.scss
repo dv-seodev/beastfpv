@@ -1,44 +1,42 @@
 @use '../app/styles/mixins.scss' as mx;
 
-.swiper {
+.home-slider {
     width: 100%;
-    height: 100%;
-    max-height: 600px;
+    height: 600px;
 
     @include mx.respond-to('ipad') {
-        max-height: 280px;
+        height: 280px;
     }
 
     @include mx.respond-to('small') {
-        max-height: 195px;
+        height: 195px;
     }
 
-    &__slide {
+    > .swiper {
+        width: 100%;
+        height: 100%;
+    }
+
+    .swiper__slide {
         background-image: url("/slider/slide_1.jpg");
         background-size: cover;
         background-position: center center;
-        width: 100px;
-        height: 100px;
+        height: 100%;
 
         @include mx.respond-to('large') {
             border-radius: 8px;
         }
 
-        @include mx.respond-to('ipad') {
-            max-height: 280px;
-        }
-
-        @include mx.respond-to('small') {
-            max-height: 195px;
-        }
     }
 
-    &__container {
+    .swiper__container {
         display: flex;
         flex-direction: column;
+        justify-content: center;
+        height: 100%;
         gap: 30px;
-        padding-top: 132px;
-        padding-bottom: 132px;
+        padding-top: 60px;
+        padding-bottom: 60px;
 
         @include mx.respond-to('large') {
             padding-top: 50px;
@@ -52,16 +50,16 @@
             gap: 15px;
         }
 
-        @include mx.respond-to('phone') {
-            padding-top: 20px;
-            padding-bottom: 20px;
+        @include mx.respond-to('small') {
+            padding-top: 10px;
+            padding-bottom: 10px;
             gap: 10px;
         }
 
 
     }
 
-    &__header {
+    .swiper__header {
         color: var(--white);
         font-size: 22px;
         line-height: 140%;
@@ -76,7 +74,7 @@
         }
     }
 
-    &__promo-after {
+    .swiper__promo-after {
         color: var(--white);
         font-size: 18px;
         line-height: 140%;
@@ -91,7 +89,7 @@
 
     }
 
-    &__promo-text {
+    .swiper__promo-text {
         color: var(--white);
         font-size: 64px;
         line-height: 110%;
@@ -166,7 +164,7 @@
     }
 }
 
-.banner-link {
+.home-slider .banner-link {
     padding: 14px 28px;
     border: 1px white solid;
     border-radius: 5px;

@@ -11,7 +11,7 @@ import Link from 'next/link';
 
 const SwipeSlider = () => {
     return (
-        <section className="swiper">
+        <section className="home-slider">
             <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
                 slidesPerView={1.2}
