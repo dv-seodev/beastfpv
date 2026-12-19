@@ -70,9 +70,9 @@ const CategoryPageClient = ({ data, categories, pageSize }) => {
         if (page < 1 || page > totalPages || page === currentPage) return;
 
         if (page === 1) {
-            router.push(`/category/${currentSlug}`);
+            router.push(`/category/${slugArray.join('/')}`);
         } else {
-            router.push(`/category/${currentSlug}?page=${page}`);
+            router.push(`/category/${slugArray.join('/')}?page=${page}`);
         }
     };
 

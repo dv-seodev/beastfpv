@@ -5,8 +5,8 @@ import YoastJsonLd from "../../../components/YoastJsonLd";
 import { buildMetadataFromYoast } from "../../../lib/yoastMetadata";
 
 export const dynamic = 'force-static';
-export const dynamicParams = true;
-export const revalidate = 60;
+export const dynamicParams = false;
+export const revalidate = false;
 
 const GRAPHQL_URL = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || process.env.NEXT_PUBLIC_GRAPHQL_URL;
 const PAGE_SIZE = 18;
@@ -130,7 +130,8 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ query, variables }),
-                next: { revalidate: 60 },
+                // Fetch fresh data at build time. The rendered page stays static.
+                cache: 'no-store',
                 ...fetchOptions,
             });
 
@@ -143,6 +144,10 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
             if (json.errors && json.errors.length > 0) {
                 const message = json.errors[0]?.message || 'GraphQL error';
                 throw new Error(message);
+            }
+
+            if (!json.data) {
+                throw new Error('GraphQL response is missing data');
             }
 
             return json.data;
@@ -222,25 +227,25 @@ async function fetchAllCategoriesRaw() {
     let hasNextPage = true;
     let after = null;
 
-    try {
-        while (hasNextPage) {
-            const data = await fetchGraphQL(CATEGORIES_QUERY, { after });
-            const connection = data?.productCategories;
-            const nodes = connection?.nodes || [];
-            const pageInfo = connection?.pageInfo;
-
-            all.push(...nodes);
-
-            hasNextPage = Boolean(pageInfo?.hasNextPage);
-            after = pageInfo?.endCursor || null;
-
-            if (hasNextPage && !after) {
-                // защита от бесконечного цикла
-                hasNextPage = false;
-            }
+    const cursors = new Set();
+    while (hasNextPage) {
+        const data = await fetchGraphQL(CATEGORIES_QUERY, { after });
+        const connection = data?.productCategories;
+        if (!Array.isArray(connection?.nodes) || !connection.pageInfo) {
+            throw new Error('GraphQL categories response is incomplete');
         }
-    } catch (_) {
-        return [];
+        const nodes = connection.nodes;
+        const pageInfo = connection?.pageInfo;
+
+        all.push(...nodes);
+
+        hasNextPage = Boolean(pageInfo?.hasNextPage);
+        after = pageInfo?.endCursor || null;
+
+        if (hasNextPage && (!after || cursors.has(after))) {
+            throw new Error('Invalid category pagination cursor');
+        }
+        if (after) cursors.add(after);
     }
 
     return all;
@@ -252,16 +257,11 @@ async function fetchCategories() {
 }
 
 async function fetchCategoryData(slug) {
-    let data = null;
-    try {
-        data = await fetchGraphQL(CATEGORY_QUERY, {
-            slugId: slug,
-            slugStr: slug,
-            first: CATEGORY_PRODUCTS_LIMIT,
-        });
-    } catch (_) {
-        return null;
-    }
+    const data = await fetchGraphQL(CATEGORY_QUERY, {
+        slugId: slug,
+        slugStr: slug,
+        first: CATEGORY_PRODUCTS_LIMIT,
+    });
 
     const category = data?.productCategory || null;
     const allProducts = data?.products?.nodes || [];
@@ -346,7 +346,7 @@ export default async function Page({ params }) {
     const currentSlug = slugArray.length > 0 ? slugArray[slugArray.length - 1] : null;
 
     const [categories, data, categorySeo] = await Promise.all([
-        fetchCategories().catch(() => []),
+        fetchCategories(),
         currentSlug ? fetchCategoryData(currentSlug) : null,
         currentSlug ? fetchCategorySeo(currentSlug) : null,
     ]);

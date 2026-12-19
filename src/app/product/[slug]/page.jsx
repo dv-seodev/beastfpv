@@ -7,9 +7,9 @@ import ProductPageClient from "./ProductPageClient";
 import YoastJsonLd from "../../../components/YoastJsonLd";
 import { buildMetadataFromYoast } from "../../../lib/yoastMetadata";
 
-export const dynamicParams = true;
+export const dynamicParams = false;
 export const dynamic = "force-static";
-export const revalidate = 60;
+export const revalidate = false;
 
 
 const GRAPHQL_URL =
@@ -329,8 +329,6 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
         throw new Error('Missing GraphQL endpoint. Set NEXT_PUBLIC_GRAPHQL_URL.');
     }
     const maxAttempts = fetchOptions.retries ?? 2;
-    // Keep explicit cache overrides, such as no-store for slug discovery.
-    const cacheOptions = fetchOptions.cache ? {} : { next: { revalidate: 60 } };
     let lastError = null;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -341,7 +339,8 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ query, variables }),
-                ...cacheOptions,
+                // Fetch fresh data at build time. The rendered page stays static.
+                cache: 'no-store',
                 ...fetchOptions,
             });
 
@@ -354,6 +353,10 @@ async function fetchGraphQL(query, variables, fetchOptions = {}) {
             if (json.errors && json.errors.length > 0) {
                 const message = json.errors[0]?.message || 'GraphQL error';
                 throw new Error(message);
+            }
+
+            if (!json.data) {
+                throw new Error('GraphQL response is missing data');
             }
 
             return json.data;
@@ -690,12 +693,7 @@ const formatProductData = (rawData, manualFiles = [], relatedProducts = []) => {
 };
 
 async function fetchProductBySlug(slug) {
-    let data = null;
-    try {
-        data = await fetchGraphQL(PRODUCT_QUERY, { slug });
-    } catch (_) {
-        return null;
-    }
+    const data = await fetchGraphQL(PRODUCT_QUERY, { slug });
     const manualIds = extractManualIds(data?.product?.metaData || []);
     const manualFiles = await fetchManualFilesByIds(manualIds);
     const relatedProductIds = extractRelatedProductIds(data?.product?.metaData || []);
@@ -740,29 +738,29 @@ async function fetchAllProductSlugs() {
     const slugs = [];
     let hasNextPage = true;
     let after = null;
-    let page = 0;
-
-    try {
-        while (hasNextPage) {
-            page += 1;
-            const data = await fetchGraphQL(PRODUCT_SLUGS_QUERY, { after }, { cache: 'no-store' });
-            const connection = data?.products;
-            const nodes = connection?.nodes || [];
-            const pageInfo = connection?.pageInfo;
-
-            nodes.forEach((node) => {
-                if (node?.slug) slugs.push(node.slug);
-            });
-
-            hasNextPage = Boolean(pageInfo?.hasNextPage);
-            after = pageInfo?.endCursor || null;
+    const cursors = new Set();
+    while (hasNextPage) {
+        const data = await fetchGraphQL(PRODUCT_SLUGS_QUERY, { after });
+        const connection = data?.products;
+        if (!Array.isArray(connection?.nodes) || !connection.pageInfo) {
+            throw new Error('GraphQL products response is incomplete');
         }
-    } catch (_) {
-        return [];
+        const nodes = connection.nodes;
+        const pageInfo = connection?.pageInfo;
+
+        nodes.forEach((node) => {
+            if (node?.slug) slugs.push(node.slug);
+        });
+
+        hasNextPage = Boolean(pageInfo?.hasNextPage);
+        after = pageInfo?.endCursor || null;
+        if (hasNextPage && (!after || cursors.has(after))) {
+            throw new Error('Invalid product pagination cursor');
+        }
+        if (after) cursors.add(after);
     }
 
-    const uniqueCount = new Set(slugs).size;
-    return slugs;
+    return [...new Set(slugs)];
 }
 
 export async function generateStaticParams() {
